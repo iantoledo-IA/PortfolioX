@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ian Toledo — Editor de video. Reels, motion graphics, animaciones y avatares con IA.">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ian Toledo — Editor de video">
+  <meta property="og:description" content="Portfolio de video: reels, animaciones y avatares con IA.">
+  <meta property="og:image" content="https://iantoledo-ia.github.io/Portfolio/img/og-share.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23DDF344'%3EIT%3C/text%3E%3C/svg%3E">
+  <title>Ian Toledo — Editor de video | Portfolio</title>
+  <style>
+    :root { --bg:#0a0a0a; --fg:#f4f4f2; --muted:#9a9a96; --line:rgba(255,255,255,.12); --accent:#DDF344; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif; line-height:1.5; -webkit-text-size-adjust:100%; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1240px, 100% - clamp(32px,6vw,96px)); margin-inline:auto; }
+
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; padding:44px 0 32px; }
+    h1 { margin:0; font-size:clamp(36px,7vw,68px); line-height:1; letter-spacing:-.045em; }
+    .role { margin:14px 0 0; font-size:clamp(16px,2.2vw,20px); color:var(--fg); }
+    .tools { margin:6px 0 0; color:var(--muted); font-size:14px; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border:1px solid var(--line); border-radius:999px; font-size:14px; font-weight:700; }
+    .btn:hover, .btn:focus-visible { border-color:var(--accent); }
+    .btn-main { background:var(--accent); border-color:var(--accent); color:#0a0a0a; }
+
+    nav { position:sticky; top:0; z-index:5; background:rgba(10,10,10,.94); border-block:1px solid var(--line); }
+    nav .wrap { display:flex; gap:clamp(18px,3vw,28px); overflow-x:auto; scrollbar-width:none; }
+    nav a { padding:15px 0; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+    nav a:hover, nav a:focus-visible { color:var(--accent); }
+
+    section { padding:40px 0; scroll-margin-top:52px; }
+    section + section { border-top:1px solid var(--line); }
+    h2 { margin:0 0 4px; font-size:clamp(24px,3.4vw,34px); letter-spacing:-.03em; }
+    .sub { margin:0 0 22px; color:var(--muted); font-size:15px; }
+
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .card { display:block; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; min-width:0; }
+    .thumb { position:relative; display:block; aspect-ratio:9/16; overflow:hidden; border-radius:12px; border:1px solid var(--line); background:#151515; }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
+    .thumb::after { content:""; position:absolute; right:10px; bottom:10px; width:38px; height:38px; border-radius:50%;
+      background:rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 7l8 5-8 5z'/%3E%3C/svg%3E") center/24px no-repeat; }
+    .card:hover .thumb, .card:focus-visible .thumb { border-color:var(--accent); }
+    .card:hover img { transform:scale(1.03); }
+    .card:focus-visible { outline:none; }
+    .name { display:block; margin-top:10px; font-size:14px; font-weight:700; line-height:1.3; }
+    .meta { display:block; color:var(--muted); font-size:13px; line-height:1.35; }
+
+    footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; padding:40px 0 calc(48px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+    footer h2 { margin:0; }
+    .copy { margin:4px 0 0; color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+
+    dialog { width:100%; max-width:100%; height:100%; max-height:100%; margin:0; padding:0; border:0; background:rgba(0,0,0,.96); color:var(--fg); }
+    dialog[open] { display:flex; align-items:center; justify-content:center; }
+    dialog video { max-width:100%; max-height:calc(100% - 80px); width:auto; height:calc(100% - 80px); object-fit:contain; background:#000; }
+    .close { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:#151515; color:var(--fg); font-size:24px; line-height:1; cursor:pointer; }
+    body.playing { overflow:hidden; }
+
+    /* Movimiento */
+    header > * { animation:up .7s cubic-bezier(.2,.7,.2,1) both; }
+    header > :nth-child(2) { animation-delay:.12s; }
+    h1 span { color:var(--accent); }
+    @keyframes up { from { opacity:0; transform:translateY(18px); } }
+    .ticker { overflow:hidden; border-top:1px solid var(--line); padding:12px 0; }
+    .ticker div { display:flex; width:max-content; animation:run 28s linear infinite; }
+    .ticker span { padding-right:28px; font-size:clamp(18px,3vw,28px); font-weight:900; letter-spacing:-.02em; text-transform:uppercase; white-space:nowrap; }
+    .ticker i { font-style:normal; color:var(--accent); padding-left:28px; }
+    @keyframes run { to { transform:translateX(-50%); } }
+    nav a { border-bottom:2px solid transparent; }
+    nav a.on { color:var(--fg); border-bottom-color:var(--accent); }
+    .js .card { opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+    .js .card.in { opacity:1; transform:none; }
+    .card:nth-child(2) { transition-delay:.09s; }
+    .card:nth-child(3) { transition-delay:.18s; }
+    .card:nth-child(4) { transition-delay:.27s; }
+    .card:active .thumb { transform:scale(.97); }
+    .thumb { transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .card:hover .thumb, .card:focus-visible .thumb { box-shadow:0 0 26px rgba(221,243,68,.28); }
+    .thumb video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s ease; }
+    .thumb video.on { opacity:1; }
+    .thumb::after { z-index:1; }
+
+    /* Preguntas frecuentes */
+    .faq { display:grid; gap:10px; align-content:start; min-width:0; }
+    details { border:1px solid var(--line); border-radius:12px; background:#111; }
+    details[open] { border-color:rgba(221,243,68,.45); }
+    summary { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:var(--accent); font-size:24px; line-height:1; }
+    details[open] summary::after { content:"–"; }
+    .answer { padding:0 20px 20px; color:var(--muted); font-size:15px; }
+    .answer p { margin:0 0 10px; }
+    .answer ul { margin:0 0 10px; padding-left:18px; }
+    .answer li { margin-bottom:6px; }
+    .answer li::marker { color:var(--accent); }
+    .answer b { color:var(--fg); }
+    .answer > :last-child { margin-bottom:0; }
+    .answer audio { display:block; width:100%; max-width:420px; margin-bottom:14px; color-scheme:dark; }
+    .examples { display:grid; grid-template-columns:repeat(2,minmax(0,170px)); gap:12px; }
+    .examples figure { margin:0; }
+    .examples img, .examples video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:10px; background:#151515; }
+    .examples figcaption { margin-top:6px; font-size:12px; }
+
+    @media (min-width:1100px) {
+      main section { display:grid; grid-template-columns:240px minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:32px; }
+      main h2, main .sub { grid-column:1; }
+      main .grid, main .faq { grid-column:2; grid-row:1 / span 2; }
+    }
+    @media (max-width:760px) {
+      nav .wrap { justify-content:space-between; gap:8px; }
+      nav a { font-size:11px; letter-spacing:.04em; }
+      header { padding:36px 0 24px; }
+      header > div, footer > div { width:100%; }
+      .links .btn { flex:1 1 140px; }
+      section { padding-top:36px; }
+      .grid { grid-template-columns:minmax(0,290px); justify-content:center; gap:28px; }
+      .card { transition-delay:0s !important; }
+      dialog video { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      header > * { animation:none; }
+      .js .card { opacity:1; transform:none; transition:none; }
+      .thumb img { transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div>
+    <h1>Ian <span>Toledo</span></h1>
+    <p class="role">Editor de video · Motion graphics · Contenido con IA</p>
+    <p class="tools">Premiere Pro · After Effects · Clones, avatares y animación con IA</p>
+    </div>
+    <div class="links">
+      <a class="btn btn-main" href="mailto:ian.toledo.3366@gmail.com">Enviar mail</a>
+      <a class="btn" href="https://x.com/Iantoledo_pr" target="_blank" rel="me noopener noreferrer">Seguime en X</a>
+      <a class="btn" href="https://www.instagram.com/ian.toledo_/" target="_blank" rel="me noopener noreferrer">Seguime en IG</a>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div><span>Edición de video<i>✦</i></span><span>Motion graphics<i>✦</i></span><span>Animación con IA<i>✦</i></span><span>Avatares IA<i>✦</i></span><span>Edición de video<i>✦</i></span><span>Motion graphics<i>✦</i></span><span>Animación con IA<i>✦</i></span><span>Avatares IA<i>✦</i></span><span>Edición de video<i>✦</i></span><span>Motion graphics<i>✦</i></span><span>Animación con IA<i>✦</i></span><span>Avatares IA<i>✦</i></span><span>Edición de video<i>✦</i></span><span>Motion graphics<i>✦</i></span><span>Animación con IA<i>✦</i></span><span>Avatares IA<i>✦</i></span></div>
+  </div>
+
+  <nav aria-label="Categorías">
+    <div class="wrap">
+      <a href="#edicion">Edición</a>
+      <a href="#animacion">Animación</a>
+      <a href="#avatares">Avatares IA</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="edicion">
+      <h2>Edición de reels</h2>
+      <p class="sub">Videos verticales a cámara, con subtítulos y gráficos.</p>
+      <div class="grid">
+        <button class="card" type="button" data-video="reel-01"><span class="thumb"><img src="img/reel-01.jpg" alt=""></span><span class="name">Hablando a cámara</span><span class="meta">Edición básica</span></button>
+        <button class="card" type="button" data-video="reel-02"><span class="thumb"><img src="img/reel-02.jpg" alt="" loading="lazy"></span><span class="name">Contenido de valor</span><span class="meta">Edición intermedia</span></button>
+        <button class="card" type="button" data-video="reel-03"><span class="thumb"><img src="img/reel-03.jpg" alt="" loading="lazy"></span><span class="name">Cambios de escenario</span><span class="meta">Edición dinámica</span></button>
+      </div>
+    </section>
+
+    <section id="animacion">
+      <h2>Animación</h2>
+      <p class="sub">Piezas animadas con voz en off.</p>
+      <div class="grid">
+        <button class="card" type="button" data-video="animacion-01"><span class="thumb"><img src="img/animacion-01.jpg" alt="" loading="lazy"></span><span class="name">Explicativo animado</span><span class="meta">Voz en off</span></button>
+        <button class="card" type="button" data-video="animacion-02"><span class="thumb"><img src="img/animacion-02.jpg" alt="" loading="lazy"></span><span class="name">Personaje de marca</span><span class="meta">Voz en off</span></button>
+        <button class="card" type="button" data-video="animacion-03"><span class="thumb"><img src="img/animacion-03.jpg" alt="" loading="lazy"></span><span class="name">Historia animada</span><span class="meta">Voz en off</span></button>
+      </div>
+    </section>
+
+    <section id="avatares">
+      <h2>Avatares IA</h2>
+      <p class="sub">Personajes generados con IA para distintos rubros.</p>
+      <div class="grid">
+        <button class="card" type="button" data-video="avatar-01"><span class="thumb"><img src="img/avatar-01.jpg" alt="" loading="lazy"></span><span class="name">Contenido multiidioma</span><span class="meta">Avatar</span></button>
+        <button class="card" type="button" data-video="avatar-03"><span class="thumb"><img src="img/avatar-03.jpg" alt="" loading="lazy"></span><span class="name">Inmobiliaria</span><span class="meta">Avatar</span></button>
+        <button class="card" type="button" data-video="avatar-04"><span class="thumb"><img src="img/avatar-04.jpg" alt="" loading="lazy"></span><span class="name">Rutina fitness</span><span class="meta">Avatar</span></button>
+      </div>
+    </section>
+    <section id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <p class="sub">Cómo trabajo cada video.</p>
+      <div class="faq">
+        <details>
+          <summary>¿Qué necesito para empezar?</summary>
+          <div class="answer">
+            <p>Para crear un clon o un personaje animado necesito dos cosas:</p>
+            <ul>
+              <li><b>Una foto o un video en primer plano</b>, con buena iluminación.</li>
+              <li><b>Un audio de hasta 3 minutos</b> hablando como te gustaría sonar: tu tono, tu ritmo y tu forma de expresarte.</li>
+            </ul>
+            <p>Un ejemplo de cada uno:</p>
+            <audio controls preload="none" src="videos/audio-ejemplo.mp3"></audio>
+            <div class="examples">
+              <figure><img src="img/foto-ejemplo.jpg" alt="Ejemplo de foto en primer plano" loading="lazy"><figcaption>Foto de ejemplo</figcaption></figure>
+              <figure><video controls playsinline preload="metadata" src="videos/clon-ejemplo.mp4"></video><figcaption>Video de ejemplo</figcaption></figure>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda la entrega?</summary>
+          <div class="answer">
+            <p>Arranco la producción cuando ya tengo los recursos y la idea está definida. Hay dos formas de hacerlo:</p>
+            <ul>
+              <li><b>Me ocupo de todo.</b> En las primeras 48 h definimos el contenido y lo entrego completo en 72 h. Con libertad total, puede ser incluso antes.</li>
+              <li><b>Con tu participación.</b> Aprobás los guiones, el estilo del avatar y el contexto del clon (fondo, ropa y tema). Los tiempos dependen de qué tan rápido aprobemos cada parte.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>¿Puedo pedir cambios?</summary>
+          <div class="answer">
+            <p>Sí. Primero definimos la idea, el guion, el avatar o clon, el outfit, el fondo y la voz. Con eso aprobado entrego el primer video, y no avanzo con el resto hasta que estés conforme.</p>
+            <ul>
+              <li><b>Hasta 3 ajustes por video:</b> música, videos de stock, jerarquía de los subtítulos o el gancho del inicio.</li>
+              <li><b>1 reformulación completa por proyecto</b>, para cambiar el enfoque desde cero.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>¿Con qué formatos trabajás?</summary>
+          <div class="answer">
+            <ul>
+              <li>Clon o avatar hablando a cámara.</li>
+              <li>Avatares estilo UGC que presentan y recomiendan productos.</li>
+              <li>Animaciones con IA: personajes y explicativos animados.</li>
+              <li>Voz en off con imágenes, videos de stock y textos en pantalla.</li>
+              <li>Videos con cambios de escenario y edición dinámica.</li>
+              <li>Carruseles animados.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>
+      <h2>Contacto</h2>
+      <p class="copy">ian.toledo.3366@gmail.com</p>
+    </div>
+    <div class="links">
+      <a class="btn btn-main" href="mailto:ian.toledo.3366@gmail.com">Enviar mail</a>
+      <a class="btn" href="https://x.com/Iantoledo_pr" target="_blank" rel="me noopener noreferrer">Seguime en X</a>
+      <a class="btn" href="https://www.instagram.com/ian.toledo_/" target="_blank" rel="me noopener noreferrer">Seguime en IG</a>
+    </div>
+  </footer>
+
+  <dialog id="player" aria-label="Reproductor de video">
+    <button class="close" type="button" aria-label="Cerrar video">×</button>
+    <video controls playsinline></video>
+  </dialog>
+
+  <script>
+    // Los videos se cargan recién al tocar una miniatura: la página abre rápido en el celular.
+    const player = document.getElementById('player');
+    const video = player.querySelector('video');
+
+    document.querySelectorAll('[data-video]').forEach(card => card.addEventListener('click', () => {
+      const id = card.dataset.video;
+      video.poster = `img/${id}.jpg`;
+      video.src = `videos/${id}.mp4`;
+      player.showModal();
+      visible.forEach(c => preview(c)?.pause());
+      document.body.classList.add('playing');
+      video.play().catch(() => {}); // si el navegador lo bloquea, quedan los controles
+    }));
+
+    player.querySelector('.close').addEventListener('click', () => player.close());
+    player.addEventListener('click', event => { if (event.target === player) player.close(); });
+    player.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      document.body.classList.remove('playing');
+      visible.forEach(playPreview);
+    });
+    // Vistas previas sin sonido: se reproducen solo las miniaturas que están en pantalla.
+    const calm = navigator.connection?.saveData; // con ahorro de datos quedan las imágenes fijas
+    const visible = new Set();
+    const preview = card => card.querySelector('.thumb video');
+
+    function playPreview(card) {
+      if (calm || player.open || document.hidden) return;
+      let clip = preview(card);
+      if (!clip) {
+        clip = document.createElement('video');
+        clip.muted = clip.loop = clip.playsInline = true;
+        clip.setAttribute('aria-hidden', 'true');
+        clip.addEventListener('playing', () => clip.classList.add('on'));
+        clip.src = `previews/${card.dataset.video}.mp4`;
+        card.querySelector('.thumb').appendChild(clip);
+      }
+      clip.play().catch(() => {}); // si no puede, queda la imagen fija
+    }
+
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+      const cards = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+        if (isIntersecting) target.classList.add('in');
+        if (intersectionRatio >= .5) { visible.add(target); playPreview(target); }
+        else { visible.delete(target); preview(target)?.pause(); }
+      }), { threshold: [0, .5] });
+      document.querySelectorAll('.card').forEach(card => cards.observe(card));
+
+      // Marca en el menú la categoría que se está viendo.
+      const spy = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        document.querySelector(`nav a[href="#${target.id}"]`).classList.toggle('on', isIntersecting);
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section').forEach(section => spy.observe(section));
+    }
+
+    document.addEventListener('visibilitychange', () => visible.forEach(card => document.hidden ? preview(card)?.pause() : playPreview(card)));
+  </script>
+</body>
+</html>
